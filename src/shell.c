@@ -48,6 +48,11 @@ void shell_run(void)
             argv[argc++] = token;
             token = strtok(NULL, " \t");
         }
+        if (token != NULL)
+        {
+            platform_write("Error: too many arguments.\n");
+            continue;
+        }
 
         if (argc == 0)
             continue;

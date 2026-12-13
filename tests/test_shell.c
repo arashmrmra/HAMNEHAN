@@ -149,35 +149,31 @@ static void test_max_args_exact(void)
     EXPECT_CONTAINS(out, "alive\n");
 }
 
-static void test_max_args_exceeded_truncates(void)
+static void test_max_args_exceeded_is_rejected(void)
 {
-    /* "echo" + 16 words == MAX_ARGS+1 tokens: argv[15] is the last
-       word kept (w15); w16 is silently dropped. */
+    /* Checking for the args limit on run commands */
     char input[512];
 
     build_echo_line(input, sizeof(input), TEST_MAX_ARGS);
     run_input(input);
 
-    EXPECT_CONTAINS(out, "w15\n");
-    EXPECT_NOT_CONTAINS(out, "w16");
+    EXPECT_CONTAINS(out, "Error: too many arguments.\n");
+    EXPECT_NOT_CONTAINS(out, "w1");
     EXPECT_CONTAINS(out, "alive\n");
     EXPECT_NOT_CONTAINS(out, "Unknown command");
 }
 
-static void test_max_args_far_exceeded(void)
+static void test_max_args_far_exceeded_is_rejected(void)
 {
-    /* Well past the limit: still truncated at MAX_ARGS, no crash,
-       no overflow, and the shell keeps accepting commands. */
     char input[1024];
 
     build_echo_line(input, sizeof(input), 40);
     run_input(input);
 
-    EXPECT_CONTAINS(out, "w15\n");
-    EXPECT_NOT_CONTAINS(out, "w16");
+    EXPECT_CONTAINS(out, "Error: too many arguments.\n");
+    EXPECT_NOT_CONTAINS(out, "w1");
     EXPECT_NOT_CONTAINS(out, "w40");
     EXPECT_CONTAINS(out, "alive\n");
-    EXPECT_NOT_CONTAINS(out, "Unknown command");
 }
 
 static void test_input_too_long(void)
@@ -215,8 +211,8 @@ int main(void)
     RUN_TEST(test_eof_terminates_shell);
     RUN_TEST(test_exit_ignores_following_input);
     RUN_TEST(test_max_args_exact);
-    RUN_TEST(test_max_args_exceeded_truncates);
-    RUN_TEST(test_max_args_far_exceeded);
+    RUN_TEST(test_max_args_exceeded_is_rejected);
+    RUN_TEST(test_max_args_far_exceeded_is_rejected);
     RUN_TEST(test_input_too_long);
     return tf_summary("test_shell");
 }
