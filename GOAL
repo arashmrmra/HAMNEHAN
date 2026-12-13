@@ -1,9 +1,15 @@
-HAMNEHAN is going to be an oprating system, that will provides everything i (humans) need to use it without an internet connection.
+HAMNEHAN is a modular, portable software
+environment written in C11.
 
-- have everything needed built into it.
-- runs on linux (or any system).
-- have its own apps.
-- have its own games.
-- have its own programming language.
-- have its own filesystem.
-- Be as lightweight as possible.
+It is not an operating system kernel.
+It provides a unified environment built
+on top of existing operating systems.
+
+Core goals:
+- Strict platform abstraction.
+- Modular architecture.
+- Linux and Windows portability.
+- Offline-first operation.
+- Lightweight implementation.
+- Independent shell, filesystem and runtime.
+- Support for its own programming language.
