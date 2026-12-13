@@ -1,5 +1,5 @@
-#ifndef ARASHOS_TEST_FRAMEWORK_H
-#define ARASHOS_TEST_FRAMEWORK_H
+#ifndef HAMNEHAN_TEST_FRAMEWORK_H
+#define HAMNEHAN_TEST_FRAMEWORK_H
 
 /*
  * Minimal, dependency-free test framework (header-only).
@@ -133,4 +133,4 @@ static int tf_summary(const char *suite)
     return tf_failures ? 1 : 0;
 }
 
-#endif /* ARASHOS_TEST_FRAMEWORK_H */
+#endif /* HAMNEHAN_TEST_FRAMEWORK_H */

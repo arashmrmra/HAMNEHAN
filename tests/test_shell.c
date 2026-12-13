@@ -24,8 +24,8 @@ static void run_input(const char *input)
 static void test_banner_and_prompt(void)
 {
     run_input("exit\n");
-    EXPECT_CONTAINS(out, "This is ArashOS\n");
-    EXPECT_CONTAINS(out, "ArashOS " ARASHOS_VERSION "\n");
+    EXPECT_CONTAINS(out, "This is HAMNEHAN\n");
+    EXPECT_CONTAINS(out, "HAMNEHAN " HAMNEHAN_VERSION "\n");
     EXPECT_CONTAINS(out, "; ");
 }
 
@@ -38,7 +38,7 @@ static void test_echo(void)
 static void test_version_and_help(void)
 {
     run_input("version\nhelp\nexit\n");
-    EXPECT_CONTAINS(out, "ArashOS " ARASHOS_VERSION "\n");
+    EXPECT_CONTAINS(out, "HAMNEHAN " HAMNEHAN_VERSION "\n");
     EXPECT_CONTAINS(out, "Available commands:");
     EXPECT_CONTAINS(out, "  echo\n");
 }

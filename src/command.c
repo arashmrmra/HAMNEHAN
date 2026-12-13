@@ -12,7 +12,7 @@ static int cmd_echo(int argc, char **argv);
 static int cmd_exit(int argc, char **argv);
 
 /* Command registry */
-static const ArashCommand commands[] = {
+static const HamnehanCommand commands[] = {
     {"help",    cmd_help},
     {"version", cmd_version},
     {"echo",    cmd_echo},
@@ -39,13 +39,13 @@ static int cmd_help(int argc, char **argv)
     return COMMAND_OK;
 }
 
-/* Show ArashOS version */
+/* Show HAMNEHAN version */
 static int cmd_version(int argc, char **argv)
 {
     (void)argc;
     (void)argv;
 
-    platform_write("ArashOS " ARASHOS_VERSION "\n");
+    platform_write("HAMNEHAN " HAMNEHAN_VERSION "\n");
 
     return COMMAND_OK;
 }

@@ -91,8 +91,8 @@ static void test_version_command(void)
     char *version[] = {"version", NULL};
     int result;
 
-    (void)snprintf(expected, sizeof(expected), "ArashOS %s\n",
-                   ARASHOS_VERSION);
+    (void)snprintf(expected, sizeof(expected), "HAMNEHAN %s\n",
+                   HAMNEHAN_VERSION);
 
     EXPECT_EQ_INT(capture_stdout_begin(&cap), 0);
     result = command_execute(1, version);

@@ -1,5 +1,5 @@
-#ifndef ARASHOS_COMMAND_H
-#define ARASHOS_COMMAND_H
+#ifndef HAMNEHAN_COMMAND_H
+#define HAMNEHAN_COMMAND_H
 
 #define COMMAND_OK       0
 #define COMMAND_EXIT   1
@@ -8,7 +8,7 @@
 typedef struct {
     const char *name;
     int (*execute)(int argc, char **argv);
-} ArashCommand;
+} HamnehanCommand;
 
 int command_execute(int argc, char **argv);
 

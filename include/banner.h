@@ -1,5 +1,5 @@
-#ifndef ARASHOS_BANNER_H
-#define ARASHOS_BANNER_H
+#ifndef HAMNEHAN_BANNER_H
+#define HAMNEHAN_BANNER_H
 
 #include "types.h"
 

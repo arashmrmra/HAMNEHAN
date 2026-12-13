@@ -1,6 +1,6 @@
 # Tests
 
-Dependency-free test suite for ArashOS: plain C11 (`-std=c11 -Wall
+Dependency-free test suite for HAMNEHAN: plain C11 (`-std=c11 -Wall
 -Wextra -Wpedantic`), no external framework and no network needed.
 
 ## Running
@@ -9,7 +9,7 @@ Dependency-free test suite for ArashOS: plain C11 (`-std=c11 -Wall
 make test
 ```
 
-This builds the normal `arashos` binary plus one test binary per
+This builds the normal `hamnehan` binary plus one test binary per
 `tests/test_*.c` file (under `build/tests/`, linked against all
 source objects except `main.o`), runs them, and finally runs the
 end-to-end script against the real binary. `make test` exits
@@ -25,7 +25,7 @@ Run a single suite manually, e.g.:
 ```sh
 make build/tests/test_command
 ./build/tests/test_command
-sh tests/integration_test.sh ./arashos
+sh tests/integration_test.sh ./hamnehan
 ```
 
 ## Layout
@@ -38,7 +38,7 @@ sh tests/integration_test.sh ./arashos
 | `test_platform.c` | Linux platform layer: `platform_write`, `platform_read_line` (EOF, capacity boundaries, over-long consumption), invalid arguments. |
 | `test_shell.c` | `shell_run` end-to-end in a forked child: banner/prompt, splitting, empty lines, unknown commands, EOF, `exit`, over-long input, MAX_ARGS boundary. |
 | `test_core.c` | `banner` exact output, `version.h` macros, `types.h` (`U32`), status-code values, include guards. |
-| `integration_test.sh` | The built `./arashos` binary (includes `main.c`), guarded by `timeout(1)`; MAX_ARGS (16) boundary cases. |
+| `integration_test.sh` | The built `./hamnehan` binary (includes `main.c`), guarded by `timeout(1)`; MAX_ARGS (16) boundary cases. |
 
 ## Adding a test
 

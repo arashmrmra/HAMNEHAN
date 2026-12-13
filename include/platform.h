@@ -1,6 +1,6 @@
 
-#ifndef ARASHOS_PLATFORM_H
-#define ARASHOS_PLATFORM_H
+#ifndef HAMNEHAN_PLATFORM_H
+#define HAMNEHAN_PLATFORM_H
 
 #include <stddef.h>
 

@@ -16,14 +16,14 @@ DEP = $(OBJ:.o=.d)
 
 # Optional per-scenario timeout in seconds for `make test`:
 #   make test TEST_TIMEOUT=10   (10s; empty = default 5s, 0 = off)
-# Forwarded to the C forked-child runners (ARASHOS_TEST_TIMEOUT,
+# Forwarded to the C forked-child runners (HAMNEHAN_TEST_TIMEOUT,
 # see tests/test_support.h) and to tests/integration_test.sh.
 TEST_TIMEOUT ?=
 ifneq ($(TEST_TIMEOUT),)
-export ARASHOS_TEST_TIMEOUT := $(TEST_TIMEOUT)
+export HAMNEHAN_TEST_TIMEOUT := $(TEST_TIMEOUT)
 endif
 
-TARGET = arashos
+TARGET = hamnehan
 
 # Tests: one binary per tests/test_*.c, linked against all objects
 # except main.o (each test provides its own main). See tests/README.md.

@@ -31,7 +31,7 @@ static void test_banner_output(void)
     char expected[128];
 
     (void)snprintf(expected, sizeof(expected),
-                   "This is ArashOS\nArashOS %s\n\n", ARASHOS_VERSION);
+                   "This is HAMNEHAN\nHAMNEHAN %s\n\n", HAMNEHAN_VERSION);
 
     EXPECT_EQ_INT(capture_stdout_begin(&cap), 0);
     banner();
@@ -43,17 +43,17 @@ static void test_version_macros(void)
 {
     char formatted[32];
 
-    EXPECT_EQ_INT(ARASHOS_VERSION_MAJOR, 0);
-    EXPECT_EQ_INT(ARASHOS_VERSION_MINOR, 2);
-    EXPECT_EQ_INT(ARASHOS_VERSION_PATCH, 0);
-    EXPECT(ARASHOS_VERSION != NULL);
-    EXPECT(strlen(ARASHOS_VERSION) > 0);
+    EXPECT_EQ_INT(HAMNEHAN_VERSION_MAJOR, 0);
+    EXPECT_EQ_INT(HAMNEHAN_VERSION_MINOR, 2);
+    EXPECT_EQ_INT(HAMNEHAN_VERSION_PATCH, 0);
+    EXPECT(HAMNEHAN_VERSION != NULL);
+    EXPECT(strlen(HAMNEHAN_VERSION) > 0);
 
-    /* The dotted form inside ARASHOS_VERSION matches the components. */
+    /* The dotted form inside HAMNEHAN_VERSION matches the components. */
     (void)snprintf(formatted, sizeof(formatted), "%d.%d.%d",
-                   ARASHOS_VERSION_MAJOR, ARASHOS_VERSION_MINOR,
-                   ARASHOS_VERSION_PATCH);
-    EXPECT_CONTAINS(ARASHOS_VERSION, formatted);
+                   HAMNEHAN_VERSION_MAJOR, HAMNEHAN_VERSION_MINOR,
+                   HAMNEHAN_VERSION_PATCH);
+    EXPECT_CONTAINS(HAMNEHAN_VERSION, formatted);
 }
 
 static void test_types(void)

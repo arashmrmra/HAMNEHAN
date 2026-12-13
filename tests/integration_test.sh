@@ -1,18 +1,18 @@
 #!/bin/sh
-# End-to-end tests for the built ./arashos binary (main.c included).
-# Usage: sh tests/integration_test.sh [path-to-arashos]
+# End-to-end tests for the built ./hamnehan binary (main.c included).
+# Usage: sh tests/integration_test.sh [path-to-hamnehan]
 # Every case runs under timeout(1) so a hung shell fails the test
 # instead of hanging `make test`.
-# Timeout (seconds): $ARASHOS_TEST_TIMEOUT if set (0 = off; invalid
+# Timeout (seconds): $HAMNEHAN_TEST_TIMEOUT if set (0 = off; invalid
 # values fall back to 5), otherwise 5.  `make test TEST_TIMEOUT=<n>`
 # forwards it.  When timeout(1) is absent there is no protection and
 # a warning is printed instead of silently running unbounded.
 
 set -u
 
-BIN=${1:-./arashos}
+BIN=${1:-./hamnehan}
 failures=0
-TIMEOUT=${ARASHOS_TEST_TIMEOUT:-5}
+TIMEOUT=${HAMNEHAN_TEST_TIMEOUT:-5}
 case $TIMEOUT in
 ''|*[!0-9]*) TIMEOUT=5 ;;
 esac
@@ -85,13 +85,13 @@ check_not_contains() {
 [ -x "$BIN" ] || { echo "FAIL: $BIN is not executable"; exit 1; }
 
 check_contains "banner"          'exit
-'                                  'ArashOS v'
+'                                  'HAMNEHAN v'
 check_contains "echo"            'echo hello world
 exit
 '                                  'hello world'
 check_contains "version"         'version
 exit
-'                                  'ArashOS v0.2.0-alpha.1'
+'                                  'HAMNEHAN v0.2.0-alpha.1'
 check_contains "help"            'help
 exit
 '                                  'Available commands:'

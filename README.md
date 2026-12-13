@@ -1,14 +1,14 @@
-# ArashOS
+# HAMNEHAN
 
 **A modular, portable software environment written in C.**
 
-ArashOS is an experimental software infrastructure project focused on building a modular and portable environment.
+HAMNEHAN is an experimental software infrastructure project focused on building a modular and portable environment.
 
 It explores a hybrid architecture where independent components communicate through well-defined interfaces, keeping the core separate from platform-specific implementations.
 
 ## Philosophy
 
-ArashOS follows a simple principle:
+HAMNEHAN follows a simple principle:
 
 > A system should be built as a collection of independent components.
 
@@ -24,18 +24,18 @@ The project aims to provide a flexible foundation that can evolve without sacrif
 
 ## Architecture
 
-ArashOS is designed around three primary layers:
+HAMNEHAN is designed around three primary layers:
 
 ```text
 +--------------------------------------+
 |             Applications             |
-|       Shell / ArashLang / Tools       |
+|       Shell / HamnehanLang / Tools   |
 +--------------------------------------+
-|              ArashOS Core             |
-|       Types / Errors / Services       |
+|              HAMNEHAN Core           |
+|       Types / Errors / Services      |
 +--------------------------------------+
-|          Platform Interface           |
-|          Linux / Windows              |
+|          Platform Interface          |
+|          Linux / Windows             |
 +--------------------------------------+
 ```
 
@@ -43,7 +43,7 @@ ArashOS is designed around three primary layers:
 
 Provides an abstraction between the core and the underlying operating system.
 
-### ArashOS Core
+### HAMNEHAN Core
 
 Contains platform-independent functionality and shared system interfaces.
 
@@ -64,7 +64,7 @@ Provides the environment for user-facing tools, the shell, and future language r
 
 **Early Development — Experimental**
 
-ArashOS is currently under active architectural development.
+HAMNEHAN is currently under active architectural development.
 
 The initial focus is establishing the core structure, defining interfaces, and implementing the platform abstraction layer.
 
@@ -78,6 +78,6 @@ Please discuss significant architectural changes before submitting major modific
 
 ## License
 
-ArashOS is licensed under the **GNU General Public License v3.0 only (GPL-3.0-only)**.
+HAMNEHAN is licensed under the **GNU General Public License v3.0 only (GPL-3.0-only)**.
 
 See the [LICENSE](LICENSE) file for the complete license text.

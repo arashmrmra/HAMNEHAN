@@ -1,5 +1,5 @@
-#ifndef ARASHOS_TEST_SUPPORT_H
-#define ARASHOS_TEST_SUPPORT_H
+#ifndef HAMNEHAN_TEST_SUPPORT_H
+#define HAMNEHAN_TEST_SUPPORT_H
 
 /*
  * Helpers for tests whose code reads stdin / writes stdout
@@ -19,7 +19,7 @@
  *
  * Timeout policy (fork-based runners only):
  *   - Default per-scenario timeout: 5 seconds, overridable with the
- *     ARASHOS_TEST_TIMEOUT environment variable (whole seconds;
+ *     HAMNEHAN_TEST_TIMEOUT environment variable (whole seconds;
  *     "0" disables the timeout, an invalid value falls back to the
  *     default).  run_shell_capture_timeout() takes an explicit
  *     millisecond timeout instead: >0 uses it, 0 uses the
@@ -56,11 +56,11 @@
 #define TS_DEFAULT_TIMEOUT_MS 5000L
 #define TS_KILL_GRACE_MS 200LL
 
-/* Resolve ARASHOS_TEST_TIMEOUT (seconds) to milliseconds: -1 = none. */
+/* Resolve HAMNEHAN_TEST_TIMEOUT (seconds) to milliseconds: -1 = none. */
 TF_UNUSED
 static long ts_env_timeout_ms(void)
 {
-    const char *text = getenv("ARASHOS_TEST_TIMEOUT");
+    const char *text = getenv("HAMNEHAN_TEST_TIMEOUT");
     char *end = NULL;
     long seconds;
 
@@ -588,7 +588,7 @@ static int read_exact(int fd, void *dest, size_t length)
  * disposition is restored on every return path and the child
  * resets it to SIG_DFL.
  *
- * timeout_ms: >0 = that many milliseconds, 0 = ARASHOS_TEST_TIMEOUT
+ * timeout_ms: >0 = that many milliseconds, 0 = HAMNEHAN_TEST_TIMEOUT
  * environment variable or the 5 s default, <0 = no timeout.
  */
 TF_UNUSED
@@ -1042,4 +1042,4 @@ fail_early:
     return -1;
 }
 
-#endif /* ARASHOS_TEST_SUPPORT_H */
+#endif /* HAMNEHAN_TEST_SUPPORT_H */

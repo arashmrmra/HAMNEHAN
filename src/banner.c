@@ -5,7 +5,7 @@
 
 void banner(void)
 {
-    platform_write("This is ArashOS\n");
-    platform_write("ArashOS " ARASHOS_VERSION "\n");
+    platform_write("This is HAMNEHAN\n");
+    platform_write("HAMNEHAN " HAMNEHAN_VERSION "\n");
     platform_write("\n");
 }

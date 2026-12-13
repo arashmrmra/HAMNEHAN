@@ -1,5 +1,5 @@
-#ifndef ARASHOS_TYPES_H
-#define ARASHOS_TYPES_H
+#ifndef HAMNEHAN_TYPES_H
+#define HAMNEHAN_TYPES_H
 
 #include <stdint.h>
 
