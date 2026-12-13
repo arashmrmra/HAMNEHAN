@@ -10,13 +10,15 @@ static int cmd_help(int argc, char **argv);
 static int cmd_version(int argc, char **argv);
 static int cmd_echo(int argc, char **argv);
 static int cmd_exit(int argc, char **argv);
+static int cmd_cowsay(int argc, char **argv);
 
 /* Command registry */
 static const HamnehanCommand commands[] = {
     {"help",    cmd_help},
     {"version", cmd_version},
     {"echo",    cmd_echo},
-    {"exit",    cmd_exit}
+    {"exit",    cmd_exit},
+    {"cowsay",  cmd_cowsay}
 };
 
 #define COMMAND_COUNT (sizeof(commands) / sizeof(commands[0]))
@@ -75,6 +77,29 @@ static int cmd_exit(int argc, char **argv)
     return COMMAND_EXIT;
 }
 
+/* Cowsay */
+static int cmd_cowsay(int argc, char **argv)
+{
+    (void)argc;
+    (void)argv;
+
+    platform_write("\n");
+    platform_write("^__^\n");
+    platform_write("(oo)  ");
+    for (int i = 1; i < argc; i++)
+    {
+        platform_write(argv[i]);
+
+        if (i < argc - 1)
+            platform_write(" ");
+    }
+    platform_write("\n");
+    platform_write("(__) /\n");
+
+    platform_write("\n");
+    
+    return COMMAND_OK;
+}
 /* Execute command */
 int command_execute(int argc, char **argv)
 {

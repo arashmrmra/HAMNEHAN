@@ -91,10 +91,22 @@ exit
 '                                  'hello world'
 check_contains "version"         'version
 exit
-'                                  'HAMNEHAN v0.2.0-alpha.1'
+'                                  'HAMNEHAN v0.3.0-alpha.1'
 check_contains "help"            'help
 exit
 '                                  'Available commands:'
+check_contains "help-lists-cowsay" 'help
+exit
+'                                  '  cowsay'
+check_contains "cowsay"          'cowsay hello big world
+exit
+'                                  '(oo)  hello big world'
+check_contains "cowsay-frame"    'cowsay moo
+exit
+'                                  '(__) /'
+check_contains "cowsay-no-args"  'cowsay
+exit
+'                                  '(oo)  '
 check_contains "unknown-command" 'nosuchcmd
 exit
 '                                  'Unknown command: nosuchcmd'

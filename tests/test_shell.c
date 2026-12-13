@@ -41,6 +41,21 @@ static void test_version_and_help(void)
     EXPECT_CONTAINS(out, "HAMNEHAN " HAMNEHAN_VERSION "\n");
     EXPECT_CONTAINS(out, "Available commands:");
     EXPECT_CONTAINS(out, "  echo\n");
+    EXPECT_CONTAINS(out, "  cowsay\n");
+}
+
+static void test_cowsay(void)
+{
+    run_input("cowsay hello big world\nexit\n");
+    EXPECT_CONTAINS(out, "\n^__^\n(oo)  hello big world\n(__) /\n\n");
+    EXPECT_NOT_CONTAINS(out, "Unknown command");
+}
+
+static void test_cowsay_no_args(void)
+{
+    run_input("cowsay\nexit\n");
+    EXPECT_CONTAINS(out, "\n^__^\n(oo)  \n(__) /\n\n");
+    EXPECT_NOT_CONTAINS(out, "Unknown command");
 }
 
 static void test_unknown_command(void)
@@ -191,6 +206,8 @@ int main(void)
     RUN_TEST(test_banner_and_prompt);
     RUN_TEST(test_echo);
     RUN_TEST(test_version_and_help);
+    RUN_TEST(test_cowsay);
+    RUN_TEST(test_cowsay_no_args);
     RUN_TEST(test_unknown_command);
     RUN_TEST(test_unknown_command_with_args);
     RUN_TEST(test_empty_and_whitespace_lines_are_ignored);

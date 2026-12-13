@@ -34,7 +34,7 @@ sh tests/integration_test.sh ./hamnehan
 |---|---|
 | `test_framework.h` | Tiny assertion framework (`EXPECT_*`, `RUN_TEST`, `tf_summary`). |
 | `test_support.h` | Stdout capture and fork-based scripted-stdin runners for `platform_read_line` / `shell_run`. |
-| `test_command.c` | `command_execute`: invalid args, unknown/case-sensitive names, `help`, `version`, `echo`, `exit`. |
+| `test_command.c` | `command_execute`: invalid args, unknown/case-sensitive names, `help`, `version`, `echo`, `exit`, `cowsay`. |
 | `test_platform.c` | Linux platform layer: `platform_write`, `platform_read_line` (EOF, capacity boundaries, over-long consumption), invalid arguments. |
 | `test_shell.c` | `shell_run` end-to-end in a forked child: banner/prompt, splitting, empty lines, unknown commands, EOF, `exit`, over-long input, MAX_ARGS boundary. |
 | `test_core.c` | `banner` exact output, `version.h` macros, `types.h` (`U32`), status-code values, include guards. |

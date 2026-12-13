@@ -78,6 +78,7 @@ static void test_help_command(void)
     EXPECT_CONTAINS(out, "  version\n");
     EXPECT_CONTAINS(out, "  echo\n");
     EXPECT_CONTAINS(out, "  exit\n");
+    EXPECT_CONTAINS(out, "  cowsay\n");
 
     /* Arguments are ignored. */
     EXPECT_EQ_INT(execute_quietly(2, help_args), COMMAND_OK);
@@ -133,6 +134,41 @@ static void test_echo_command(void)
     EXPECT_STR_EQ(out, "hello big world\n");
 }
 
+static void test_cowsay_command(void)
+{
+    StdoutCapture cap;
+    char out[1024];
+    char *cowsay_none[] = {"cowsay", NULL};
+    char *cowsay_one[] = {"cowsay", "hello", NULL};
+    char *cowsay_many[] = {"cowsay", "hello", "big", "world", NULL};
+    char *cowsay_upper[] = {"Cowsay", "hello", NULL};
+    int result;
+
+    /* No arguments: cow frame with an empty message line. */
+    EXPECT_EQ_INT(capture_stdout_begin(&cap), 0);
+    result = command_execute(1, cowsay_none);
+    EXPECT(capture_stdout_end(&cap, out, sizeof(out)) >= 0);
+    EXPECT_EQ_INT(result, COMMAND_OK);
+    EXPECT_STR_EQ(out, "\n^__^\n(oo)  \n(__) /\n\n");
+
+    /* One argument. */
+    EXPECT_EQ_INT(capture_stdout_begin(&cap), 0);
+    result = command_execute(2, cowsay_one);
+    EXPECT(capture_stdout_end(&cap, out, sizeof(out)) >= 0);
+    EXPECT_EQ_INT(result, COMMAND_OK);
+    EXPECT_STR_EQ(out, "\n^__^\n(oo)  hello\n(__) /\n\n");
+
+    /* Arguments are joined with single spaces on the (oo) line. */
+    EXPECT_EQ_INT(capture_stdout_begin(&cap), 0);
+    result = command_execute(4, cowsay_many);
+    EXPECT(capture_stdout_end(&cap, out, sizeof(out)) >= 0);
+    EXPECT_EQ_INT(result, COMMAND_OK);
+    EXPECT_STR_EQ(out, "\n^__^\n(oo)  hello big world\n(__) /\n\n");
+
+    /* Command names are case-sensitive, like every other command. */
+    EXPECT_EQ_INT(execute_quietly(2, cowsay_upper), COMMAND_UNKNOWN);
+}
+
 int main(void)
 {
     RUN_TEST(test_invalid_arguments);
@@ -141,5 +177,6 @@ int main(void)
     RUN_TEST(test_help_command);
     RUN_TEST(test_version_command);
     RUN_TEST(test_echo_command);
+    RUN_TEST(test_cowsay_command);
     return tf_summary("test_command");
 }
