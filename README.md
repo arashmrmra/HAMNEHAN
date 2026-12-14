@@ -4,199 +4,161 @@
 
 HAMNEHAN is an experimental software environment designed to provide a modular foundation for building portable system-level applications and tools.
 
-It separates platform-specific functionality from the core, allowing independent components to communicate through well-defined interfaces.
+It explores a hybrid architecture in which independent components communicate through well-defined interfaces, keeping the core separate from platform-specific implementations.
 
-HAMNEHAN aims to evolve into a flexible and capable software environment while maintaining simplicity, portability, and maintainability.
+HAMNEHAN is designed to evolve into a more advanced and capable software environment over time.
 
 ## Features
 
-- **Modular Architecture:** Independent components with clear interfaces.
-- **Platform Abstraction:** Separation between core functionality and operating-system-specific implementations.
-- **Lightweight:** Written in C11 with minimal external dependencies.
-- **Offline-first:** Designed to operate without requiring network connectivity.
-- **Extensible:** Designed to support future services, tools, and applications.
-- **Built-in Shell:** Provides a command-line interface for interacting with HAMNEHAN.
-- **Testing Framework:** Includes unit tests and integration tests.
+- **Modular Architecture:** Independent components with clearly defined interfaces.
+- **Platform Abstraction:** Separation of core functionality from operating-system-specific implementations.
+- **Lightweight:** Written in C11 with a focus on simplicity and efficiency.
+- **Offline-first:** Designed to work without requiring an internet connection.
+- **Extensible:** A foundation for future services, tools, and applications.
+- **Interactive Shell:** A command-line interface for interacting with the environment.
 
 ## Requirements
 
-To build HAMNEHAN, you need:
-
-- Linux (currently supported platform backend)
+- Linux (current platform backend)
 - GCC or Clang
 - GNU Make
+- C11-compatible compiler
 
-## Getting Started
+## Installation
 
-### 1. Clone the Repository
+Clone the repository:
 
 ```bash
-git clone https://github.com/arashmrmra/HAMNEHAN
+git clone <repository-url>
 cd HAMNEHAN
 ```
 
-### 2. Build
+## Build
 
-Compile HAMNEHAN using GNU Make:
+Build the project using GNU Make:
 
 ```bash
 make
 ```
 
-After a successful build, the executable will be available in the project root:
+Run HAMNEHAN:
 
 ```bash
 ./hamnehan
 ```
 
-### 3. Start HAMNEHAN
+## Shell
 
-Run the executable:
+HAMNEHAN provides an interactive command-line shell for communicating with its environment.
 
-```bash
-./hamnehan
+The shell is designed to provide a simple interface for executing built-in commands and interacting with future system components.
+
+### Example Session
+
+The following is an illustrative example of a HAMNEHAN shell session:
+
+```text
+This is HAMNEHAN
+HAMNEHAN v0.3.1-alpha.1
+
+; help
+Available commands:
+  help
+  version
+  echo
+  exit
+  cowsay
+
+; version
+HAMNEHAN v0.3.1-alpha.1
+
+; echo hello world
+hello world
+
+; cowsay hello world 
+
+^__^
+(oo)  hello world
+(__) /
+
+; exit
 ```
 
-You can now interact with the HAMNEHAN environment through its command-line shell.
-
-## Usage
-
-HAMNEHAN currently provides a basic command-line interface.
+*Note: This session illustrates the intended command interaction. Exact prompts, formatting, version information, and command output may differ between versions.*
 
 ### Available Commands
 
 | Command | Description |
 |---|---|
 | `help` | Display available commands |
-| `echo` | Print text to the terminal |
-| `version` | Display HAMNEHAN version |
-| `cowsay` | Display a message in a text bubble |
-| `exit` | Exit the environment |
-
-### Examples
-
-Display available commands:
-
-```text
-help
-```
-
-Print a message:
-
-```text
-echo Hello from HAMNEHAN!
-```
-
-Display version information:
-
-```text
-version
-```
-
-Display a message using cowsay:
-
-```text
-cowsay Welcome to HAMNEHAN!
-```
-
-Exit HAMNEHAN:
-
-```text
-exit
-```
-
-## Testing
-
-HAMNEHAN includes a lightweight testing framework written in C, without requiring external testing libraries.
-
-The test suite covers core functionality, commands, shell behavior, and the Linux platform implementation.
-
-### Run All Tests
-
-```bash
-make test
-```
-
-This command:
-
-1. Builds the main executable.
-2. Compiles individual test programs.
-3. Runs unit tests.
-4. Runs integration tests against the actual executable.
-5. Reports whether all tests passed.
-
-### Run Individual Tests
-
-```bash
-make build/tests/test_command
-./build/tests/test_command
-```
-
-```bash
-make build/tests/test_shell
-./build/tests/test_shell
-```
-
-### Run Integration Tests
-
-```bash
-sh tests/integration_test.sh ./hamnehan
-```
-
-### Clean Build Files
-
-```bash
-make clean
-```
-
-To rebuild from scratch:
-
-```bash
-make clean
-make
-```
+| `echo` | Print text |
+| `version` | Display version information |
+| `cowsay` | Display a message |
+| `exit` | Exit HAMNEHAN |
 
 ## Architecture
 
-HAMNEHAN follows a layered and modular architecture.
+HAMNEHAN follows a modular, layered architecture.
 
 ```text
 +--------------------------------------+
 |             Applications             |
+|                                      |
 |       Shell / HamnehanLang / Tools   |
 +--------------------------------------+
 |              HAMNEHAN Core           |
+|                                      |
 |       Types / Errors / Services      |
 +--------------------------------------+
 |          Platform Interface          |
+|                                      |
 |          Linux / Windows             |
 +--------------------------------------+
 ```
 
 ### Platform Interface
 
-Provides an abstraction between the core and the underlying operating system.
+The Platform Interface separates operating-system-specific functionality from the core.
 
-Platform-specific implementations are responsible for handling operating-system-dependent operations.
+It provides a consistent interface through which the core can communicate with platform-specific implementations.
+
+Linux is the current backend. Additional platforms are part of the long-term development direction.
 
 ### HAMNEHAN Core
 
-Contains platform-independent functionality, shared types, errors, and system interfaces.
+The core contains shared types, error handling, and platform-independent functionality.
+
+Its purpose is to provide a stable foundation for independent components.
 
 ### Applications
 
-Provides user-facing tools and applications, including the shell and future language runtime components.
+The application layer contains user-facing functionality, including the shell, tools, and planned language runtime components.
 
 ## Technology
 
 | Component | Technology |
 |---|---|
-| Primary Language | C |
-| C Standard | C11 |
+| Programming Language | C |
+| Language Standard | C11 |
 | Build System | GNU Make |
 | Compilers | GCC / Clang |
-| Testing | Custom C Testing Framework |
-| Current Backend | Linux |
+| Current Platform | Linux |
+
+## Testing
+
+HAMNEHAN is intended to use automated tests to improve reliability and verify component behavior.
+
+If the test target is available in the current checkout, run:
+
+```bash
+make test
+```
+
+Clean generated build files:
+
+```bash
+make clean
+```
 
 ## Future Development
 
@@ -207,4 +169,50 @@ The goal is to transform HAMNEHAN into a more advanced, capable, and flexible so
 Planned improvements include:
 
 - **Platform Support:** Adding support for additional operating systems, including Windows.
-- **Advanced Shell:** Introducing more
+- **Advanced Shell:** Introducing more advanced command-line functionality.
+- **System Services:** Developing additional built-in services and capabilities.
+- **Applications and Tools:** Expanding the environment with new tools and applications.
+- **HamnehanLang:** Developing language runtime capabilities and programming tools.
+- **Modularity:** Improving component communication and extensibility.
+- **Performance:** Improving efficiency, reliability, and portability.
+- **Developer Experience:** Providing better APIs and documentation.
+
+These plans represent the long-term direction of the project. Features will be introduced gradually as development progresses.
+
+**HAMNEHAN is built to evolve. It is not intended to remain limited to its current capabilities, but to grow into a more complete and powerful software environment over time.**
+
+## Project Status
+
+**Early Development — Experimental**
+
+HAMNEHAN is actively under development.
+
+Current development priorities include:
+
+- Establishing a stable core architecture.
+- Improving the platform abstraction layer.
+- Expanding shell functionality.
+- Improving testing and reliability.
+- Preparing the foundation for future applications and services.
+
+Some features described in the architecture and future development sections are planned and may not yet be implemented.
+
+## Contributing
+
+Contributions, ideas, bug reports, and discussions are welcome.
+
+To contribute:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Test your changes.
+5. Submit a Pull Request.
+
+Please discuss significant architectural changes before submitting major modifications.
+
+## License
+
+HAMNEHAN is licensed under the **GNU General Public License v3.0 only (GPL-3.0-only)**.
+
+See the [LICENSE](LICENSE) file for the complete license text.
