@@ -22,14 +22,13 @@ HAMNEHAN is designed to evolve into a more advanced and capable software environ
 - Linux (current platform backend)
 - GCC or Clang
 - GNU Make
-- C11-compatible compiler
 
 ## Installation
 
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/arashmrmra/HAMNEHAN.git
 cd HAMNEHAN
 ```
 
