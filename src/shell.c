@@ -35,6 +35,12 @@ void shell_run(void)
             continue;
         }
 
+	if (status == PLATFORM_INVALID_INPUT)
+	{
+		platform_write("Error: input Contains a NUL byte.");
+		continue;
+	}
+
         if (status != PLATFORM_OK)
         {
             platform_write("Error: input failed.\n");

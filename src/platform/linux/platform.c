@@ -39,10 +39,15 @@ PlatformStatus platform_read_line(
 
     int ch;
     int overflow = 0;
+    int has_nul  = 0;
 
     while ((ch = getchar()) != '\n' && ch != EOF)
     {
-        if (*length + 1 < capacity)
+	if (ch == '\0')
+	{
+	    has_nul = 1;
+	}
+	else if (*length + 1 < capacity)
         {
             buffer[*length] = (char)ch;
             (*length)++;
@@ -60,8 +65,15 @@ PlatformStatus platform_read_line(
         if (ferror(stdin))
             return PLATFORM_ERROR;
 
-        if (*length == 0 && !overflow)
+        if (*length == 0 && !overflow && !has_nul)
             return PLATFORM_EOF;
+    }
+
+    if (has_nul)
+    {
+	    buffer[0] = '\0';
+	    *length = 0;
+	    return PLATFORM_INVALID_INPUT;
     }
 
     if (overflow)

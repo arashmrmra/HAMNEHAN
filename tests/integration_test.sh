@@ -247,6 +247,17 @@ exit
 " \
     'alive'
 
+out=$(printf 'echo ab\000cd\necho alive\nexit\n' | "$BIN")
+case $out in
+	*"Contains a NUL byte"*"alive"*)
+		echo "PASS nul-rejected-shell-survives"
+		;;
+	*)
+		echo "FAIL nul-rejected-shell-survives"
+		echo "$out"
+		failures=$((failures + 1))
+		;;
+esac
 # --------------------------------------------------
 # Final report
 # --------------------------------------------------

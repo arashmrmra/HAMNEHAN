@@ -11,7 +11,8 @@ typedef enum
     PLATFORM_EOF,
     PLATFORM_ERROR,
     PLATFORM_INVALID_ARGUMENT,
-    PLATFORM_BUFFER_TOO_SMALL
+    PLATFORM_BUFFER_TOO_SMALL,
+    PLATFORM_INVALID_INPUT
 } PlatformStatus;
 
 /* Initialize platform backend */
