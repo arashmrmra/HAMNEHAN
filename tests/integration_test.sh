@@ -122,7 +122,7 @@ check_contains "version" \
     'version
 exit
 ' \
-    'HAMNEHAN v0.3.1-alpha.1'
+    'HAMNEHAN v0.3.2-alpha.1'
 
 check_contains "help" \
     'help
