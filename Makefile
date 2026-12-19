@@ -66,6 +66,8 @@ test: $(TARGET) $(TEST_BIN)
 	done; \
 	echo "== tests/integration_test.sh =="; \
 	sh tests/integration_test.sh ./$(TARGET) || fail=1; \
+	echo "== tests/regression_test.sh =="; \
+	sh tests/regression_test.sh ./$(TARGET) || fail=1; \
 	if [ $$fail -ne 0 ]; then \
 		echo "TESTS FAILED"; \
 		exit 1; \

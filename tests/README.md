@@ -16,7 +16,7 @@ end-to-end script against the real binary. `make test` exits
 non-zero if any test fails. `make clean` removes the test binaries
 too (they live in `build/`).
 
-Per-scenario timeout for forked C tests and the integration script:
+Per-scenario timeout for forked C tests, the integration script and the regression script:
 5 s by default, override with `make test TEST_TIMEOUT=<seconds>`
 (0 disables; see `test_support.h`).
 
@@ -26,6 +26,7 @@ Run a single suite manually, e.g.:
 make build/tests/test_command
 ./build/tests/test_command
 sh tests/integration_test.sh ./hamnehan
+sh tests/regression_test.sh ./hamnehan
 ```
 
 ## Layout
@@ -38,7 +39,8 @@ sh tests/integration_test.sh ./hamnehan
 | `test_platform.c` | Linux platform layer: `platform_write`, `platform_read_line` (EOF, capacity boundaries, over-long consumption), invalid arguments. |
 | `test_shell.c` | `shell_run` end-to-end in a forked child: banner/prompt, splitting, empty lines, unknown commands, EOF, `exit`, over-long input, MAX_ARGS boundary. |
 | `test_core.c` | `banner` exact output, `version.h` macros, `types.h` (`U32`), status-code values, include guards. |
-| `integration_test.sh` | The built `./hamnehan` binary (includes `main.c`), guarded by `timeout(1)`; MAX_ARGS (16) boundary cases. |
+| `integration_test.sh` | End-to-end tests for the built `./hamnehan` binary. |
+| `regression_test.sh` | Tests for previously fixed bugs and edge cases. |
 
 ## Adding a test
 
