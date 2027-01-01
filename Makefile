@@ -9,6 +9,7 @@ SRC = \
     src/banner.c \
     src/shell.c \
     src/command.c \
+	src/vfs.c \
     src/platform/linux/platform.c
 
 OBJ = $(patsubst src/%.c,build/%.o,$(SRC))
