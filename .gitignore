@@ -2,3 +2,4 @@ hamnehan
 build
 .vscode
 .cache
+.clangd
